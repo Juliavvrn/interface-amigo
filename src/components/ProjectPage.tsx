@@ -228,7 +228,6 @@ const CASE_VARIANTS: CaseVariant[] = ['system', 'signal', 'audit', 'timeline', '
 function getCaseVariant(slug: string): CaseVariant {
   if (slug === 'audit-it') return 'audit'
   if (slug === 'clinicscribe') return 'timeline'
-  if (slug === 'aiim') return 'editorial'
   if (slug === 'mindcare') return 'system'
   if (slug === 'neurosignal') return 'audit'
   return 'system'

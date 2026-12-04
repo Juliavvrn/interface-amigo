@@ -1,6 +1,5 @@
-import { useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUp, ArrowDown, Download } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { Download } from 'lucide-react'
 import { useI18n } from '@/i18n'
 import bookPdf from '@/assets/veresova-dialogovyy-ii-v-zdravookhranenii.pdf.asset.json'
 
@@ -29,10 +28,6 @@ const papers = [
 
 export default function Awards() {
   const { t } = useI18n()
-  const [startIndex, setStartIndex] = useState(0)
-  const visiblePapers = papers.slice(startIndex, startIndex + 4)
-  const canGoBack = startIndex > 0
-  const canGoForward = startIndex < papers.length - 4
 
   return (
     <section id="research" className="px-6 py-28 md:px-10 md:py-40">
@@ -55,57 +50,29 @@ export default function Awards() {
 
         <div>
           <div className="border-t border-[#ece9e4]/15">
-            <AnimatePresence mode="popLayout" initial={false}>
-              {visiblePapers.map((p, i) => (
-                <motion.div
-                  key={p.url}
+            {papers.map((p, i) => (
+              <motion.div
+                key={p.url}
+                data-hover
+                className="group grid min-h-24 grid-cols-[1fr_auto] items-baseline gap-4 border-b border-[#ece9e4]/15 py-6 transition-colors duration-500 hover:bg-[#ece9e4]/5 md:px-4"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: i * 0.04, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <a
+                  href={p.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   data-hover
-                  className="group grid min-h-24 grid-cols-[1fr_auto] items-baseline gap-4 border-b border-[#ece9e4]/15 py-6 transition-colors duration-500 hover:bg-[#ece9e4]/5 md:px-4"
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  transition={{ delay: i * 0.04, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="font-display text-base font-bold tracking-tight transition-transform duration-500 group-hover:translate-x-3 group-hover:text-[#ff4d00] md:text-lg"
                 >
-                  <a
-                    href={p.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-hover
-                    className="font-display text-base font-bold tracking-tight transition-transform duration-500 group-hover:translate-x-3 group-hover:text-[#ff4d00] md:text-lg"
-                  >
-                    {p.title}
-                  </a>
-                  <span className="font-mono2 text-[11px] tracking-[0.2em] text-[#ff4d00]">
-                    {p.year}
-                  </span>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </div>
-
-          <div className="mt-6 flex flex-col items-end gap-2">
-            <button
-              type="button"
-              aria-label={t('Next publications', 'Следующие публикации')}
-              title={t('Next publications', 'Следующие публикации')}
-              disabled={!canGoForward}
-              onClick={() => setStartIndex((current) => Math.min(papers.length - 4, current + 1))}
-              data-hover
-              className="flex size-11 items-center justify-center border border-[#ece9e4]/20 text-[#ece9e4] transition-colors hover:border-[#ff4d00] hover:text-[#ff4d00] disabled:pointer-events-none disabled:opacity-25"
-            >
-              <ArrowDown aria-hidden="true" className="size-4" />
-            </button>
-            <button
-              type="button"
-              aria-label={t('Previous publications', 'Предыдущие публикации')}
-              title={t('Previous publications', 'Предыдущие публикации')}
-              disabled={!canGoBack}
-              onClick={() => setStartIndex((current) => Math.max(0, current - 1))}
-              data-hover
-              className="flex size-11 items-center justify-center border border-[#ece9e4]/20 text-[#ece9e4] transition-colors hover:border-[#ff4d00] hover:text-[#ff4d00] disabled:pointer-events-none disabled:opacity-25"
-            >
-              <ArrowUp aria-hidden="true" className="size-4" />
-            </button>
+                  {p.title}
+                </a>
+                <span className="font-mono2 text-[11px] tracking-[0.2em] text-[#ff4d00]">
+                  {p.year}
+                </span>
+              </motion.div>
+            ))}
           </div>
         </div>
       </div>

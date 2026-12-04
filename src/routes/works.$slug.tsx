@@ -11,7 +11,6 @@ const SEO_TITLES: Record<string, string> = {
   "audit-it": "ИИ-проверка документации по регламентам",
   "mindcare": "Скрининг ментального здоровья",
   "neurosignal": "Аналитика потоковых сигналов",
-  "aiim": "Когнитивная ОС для ИИ-агентов",
 };
 
 export const Route = createFileRoute("/works/$slug")({
