@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUp, ArrowDown } from 'lucide-react'
+import { ArrowUp, ArrowDown, Download } from 'lucide-react'
 import { useI18n } from '@/i18n'
+import bookPdf from '@/assets/veresova-dialogovyy-ii-v-zdravookhranenii.pdf.asset.json'
 
 const papers = [
   {
@@ -105,6 +106,43 @@ export default function Awards() {
             >
               <ArrowUp aria-hidden="true" className="size-4" />
             </button>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-20 border-t border-[#ece9e4]/15 pt-12 md:mt-28 md:pt-16">
+        <div className="grid gap-8 md:grid-cols-[1fr_1.5fr] md:gap-20">
+          <div>
+            <p className="mb-6 font-mono2 text-[11px] uppercase tracking-[0.35em] text-[#ff4d00]">
+              Книга
+            </p>
+            <h2 className="font-display text-2xl font-bold leading-[1.1] tracking-tight md:text-4xl">
+              Я написала кое-что!
+            </h2>
+          </div>
+
+          <div>
+            <p className="max-w-2xl text-sm leading-relaxed text-[#ece9e4]/70 md:text-base">
+              Книга «Диалоговый искусственный интеллект в здравоохранении: инженерные решения и
+              правовое регулирование» выходит в издательстве «Директ-Медиа» в декабре 2026. Это
+              практическое руководство по проектированию, безопасной эксплуатации и правовому
+              сопровождению диалоговых систем ИИ в медицине, психологической поддержке и клиентском
+              сервисе. В книге разобраны инженерная архитектура (инференс, память агента, защитные
+              фильтры, дообучение и выравнивание моделей), протоколы эскалации диалога живому
+              специалисту и правовой контур РФ — 152-ФЗ, 323-ФЗ, регулирование медицинских изделий и
+              телемедицины, 243-ФЗ. Приведены архитектурные схемы, фрагменты кода, сравнительные
+              таблицы затрат и регуляторных требований.
+            </p>
+
+            <a
+              href={bookPdf.url}
+              download="Вересова_Диалоговый_искусственный_интеллект_в_здравоохранении.pdf"
+              data-hover
+              className="mt-8 inline-flex items-center gap-3 border border-[#ece9e4]/20 px-6 py-4 font-mono2 text-[11px] uppercase tracking-[0.35em] text-[#ece9e4] transition-colors duration-500 hover:border-[#ff4d00] hover:text-[#ff4d00]"
+            >
+              <Download aria-hidden="true" className="size-4" />
+              {t('Download book PDF', 'Скачать книгу в PDF')}
+            </a>
           </div>
         </div>
       </div>
