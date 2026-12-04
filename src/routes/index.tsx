@@ -9,18 +9,18 @@ import Awards from "../sections/Awards";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Юлия Вересова: управление проектами и разработка в сфере БАС | Technical Product Owner" },
+      { title: "Юлия Вересова: управление проектами и разработка в БАС и MedTech | Technical Product Owner" },
       {
         name: "description",
         content:
-          "Управление проектами и разработка программных комплексов в сфере беспилотных авиационных систем (БАС): диагностика по бортовой телеметрии, HMI, закрытые контуры данных. Консалтинг по внедрению ИИ. Смежный вектор R&D: MedTech.",
+          "Управление проектами и разработка программных комплексов в сферах БАС и MedTech: бортовая телеметрия и диагностика, HMI, медицинские данные, диалоговые системы и поддержка врачебных решений.",
       },
       { name: "keywords", content: KEYWORDS_META },
-      { property: "og:title", content: "Юлия Вересова: управление проектами и разработка в сфере БАС | Technical Product Owner" },
+      { property: "og:title", content: "Юлия Вересова: управление проектами и разработка в БАС и MedTech | Technical Product Owner" },
       {
         property: "og:description",
         content:
-          "Управление проектами и разработка программных комплексов в сфере беспилотных авиационных систем (БАС): диагностика по бортовой телеметрии, HMI, закрытые контуры данных. Консалтинг по внедрению ИИ. Смежный вектор R&D: MedTech.",
+          "Управление проектами и разработка программных комплексов в сферах БАС и MedTech: бортовая телеметрия и диагностика, HMI, медицинские данные, диалоговые системы и поддержка врачебных решений.",
       },
       { property: "og:type", content: "profile" },
       { property: "og:url", content: "https://juliaveresova.ru/" },
@@ -29,11 +29,11 @@ export const Route = createFileRoute("/")({
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { name: "twitter:image", content: "https://juliaveresova.ru/og-image.jpg" },
-      { name: "twitter:title", content: "Юлия Вересова: управление проектами и разработка в сфере БАС | Technical Product Owner" },
+      { name: "twitter:title", content: "Юлия Вересова: управление проектами и разработка в БАС и MedTech | Technical Product Owner" },
       {
         name: "twitter:description",
         content:
-          "Управление проектами и разработка программных комплексов в сфере беспилотных авиационных систем (БАС): диагностика по бортовой телеметрии, HMI, закрытые контуры данных. Консалтинг по внедрению ИИ. Смежный вектор R&D: MedTech.",
+          "Управление проектами и разработка программных комплексов в сферах БАС и MedTech: бортовая телеметрия и диагностика, HMI, медицинские данные, диалоговые системы и поддержка врачебных решений.",
       },
 
     ],

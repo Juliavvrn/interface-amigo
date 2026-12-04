@@ -43,7 +43,7 @@ export const SEO_CLUSTERS: { cluster: string; queries: string[] }[] = [
     ],
   },
   {
-    cluster: "MedTech и NeuroTech",
+    cluster: "Разработка в MedTech",
     queries: [
       "разработка medtech платформы",
       "система скрининга ментального здоровья",

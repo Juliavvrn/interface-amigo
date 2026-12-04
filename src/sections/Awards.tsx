@@ -81,7 +81,7 @@ export default function Awards() {
         <div className="grid gap-8 md:grid-cols-[1fr_1.5fr] md:gap-20">
           <div>
             <p className="mb-6 font-mono2 text-[11px] uppercase tracking-[0.35em] text-[#ff4d00]">
-              Книга
+              MedTech · книга
             </p>
             <h2 className="font-display text-2xl font-bold leading-[1.1] tracking-tight md:text-4xl">
               Я написала кое-что!

@@ -10,7 +10,7 @@ const SEO_TITLES: Record<string, string> = {
   "secure-llm-gateway": "Защищённый LLM-шлюз (On-Premise)",
   "audit-it": "ИИ-проверка документации по регламентам",
   "mindcare": "Скрининг ментального здоровья",
-  "neurosignal": "Аналитика потоковых сигналов",
+  "neurosignal": "Аналитика медицинских сигналов",
 };
 
 export const Route = createFileRoute("/works/$slug")({

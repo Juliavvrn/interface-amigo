@@ -112,6 +112,7 @@ export interface Project {
   stack: Localized
   year: string
   kind: 'product' | 'architecture'
+  track: 'uas' | 'medtech' | 'cross'
   img: string
   link?: string
   deliverables: Localized[]
@@ -146,6 +147,7 @@ const _projects: Project[] = [
     stack: L('Python · NumPy · Pandas · pymavlink · pyulog · Streamlit · Plotly · PyInstaller', 'Python · NumPy · Pandas · pymavlink · pyulog · Streamlit · Plotly · PyInstaller'),
     year: '2026',
     kind: 'product',
+    track: 'uas',
     img: work3,
     deliverables: [
       L('Diagnostic Rule Engine', 'Диагностический движок'),
@@ -301,6 +303,7 @@ else:
     stack: L('React · TypeScript · Python · FastAPI · PostgreSQL · Parquet · MinIO · Docker', 'React · TypeScript · Python · FastAPI · PostgreSQL · Parquet · MinIO · Docker'),
     year: '2026',
     kind: 'architecture',
+    track: 'uas',
     img: work4,
     deliverables: [
       L('System Architecture', 'Архитектура системы'),
@@ -487,6 +490,7 @@ else:
     stack: L('React · TypeScript · Python · FastAPI · PostgreSQL · Redis · Celery · WebSocket · MapLibre · MinIO · Docker', 'React · TypeScript · Python · FastAPI · PostgreSQL · Redis · Celery · WebSocket · MapLibre · MinIO · Docker'),
     year: '2026',
     kind: 'architecture',
+    track: 'uas',
     img: work2,
     deliverables: [
       L('System Architecture', 'Архитектура системы'),
@@ -685,6 +689,7 @@ else:
     stack: L('Python 3.13 · FastAPI · SQLAlchemy 2.0 · SQLCipher · React 19 · TanStack Router · Electron · Tesseract 5 · Natasha · AES-256-GCM · Ed25519', 'Python 3.13 · FastAPI · SQLAlchemy 2.0 · SQLCipher · React 19 · TanStack Router · Electron · Tesseract 5 · Natasha · AES-256-GCM · Ed25519'),
     year: '2026',
     kind: 'product',
+    track: 'medtech',
     img: work5,
     deliverables: [
       L('Security Architecture', 'Архитектура безопасности'),
@@ -792,6 +797,7 @@ else:
     stack: L('React 18 · Vite · Supabase · PostgreSQL · Edge Functions', 'React 18 · Vite · Supabase · PostgreSQL · Edge Functions'),
     year: '2025',
     kind: 'product',
+    track: 'cross',
     img: work5,
     deliverables: [
       L('Product Strategy', 'Продуктовая стратегия'),
@@ -1097,6 +1103,7 @@ else:
     stack: L('React · TypeScript · Tailwind CSS · Vite · Lucide Icons', 'React · TypeScript · Tailwind CSS · Vite · Lucide Icons'),
     year: '2025',
     kind: 'product',
+    track: 'medtech',
     img: work3,
     deliverables: [
       L('Product Design', 'Продуктовый дизайн'),
@@ -1398,12 +1405,13 @@ else:
   },
   {
     slug: 'neurosignal',
-    title: L('Realtime Signal Stream Analytics', 'Предиктивная аналитика потоковых сигналов'),
-    category: L('Realtime Telemetry · R&D', 'Realtime-телеметрия · R&D'),
+    title: L('Clinical Signal Stream Analytics', 'Аналитика потоковых медицинских сигналов'),
+    category: L('Clinical Signals · R&D', 'Клинические сигналы · R&D'),
     domain: L('Streaming Data / Sensor Signal Processing', 'Потоковые данные / Обработка сигналов с датчиков'),
     stack: L('React · TypeScript · WebAssembly (DSP) · WebGL · ONNX Runtime · Python / FastAPI', 'React · TypeScript · WebAssembly (DSP) · WebGL · ONNX Runtime · Python / FastAPI'),
     year: '2026',
     kind: 'product',
+    track: 'medtech',
     img: work4,
     deliverables: [
       L('Systems Architecture', 'Системная архитектура'),
@@ -1417,8 +1425,8 @@ else:
         'Платформа обработки многоканальной телеметрии с датчиков в реальном времени: потоковый приём данных, фильтрация шумов, подавление артефактов и предиктивная аналитика высокочастотных временных рядов. Пилотной областью стала ЭЭГ: многоканальные сигналы колоссального объёма, где ручной разбор многосуточных записей занимает у эксперта часы ради поиска единичных аномальных событий.'
       ),
       L(
-        'The project sits between engineering and a professional upskilling track in neurotechnology: I designed the architecture and built a platform for intelligent analysis and preprocessing of brain bioelectrical activity, adapting Neural Systems Lab (University of Washington) research to Russian clinical protocols and functional diagnostics standards.',
-        'Проект выполнен на стыке практической разработки и программы повышения квалификации в сфере нейротехнологий и программной инженерии: мне удалось спроектировать архитектуру и реализовать платформу интеллектуального анализа и препроцессинга биоэлектрической активности мозга, адаптировав исследовательские наработки Лаборатории нейронных систем Вашингтонского университета (Neural Systems Lab, University of Washington) под клинические протоколы и технологические стандарты российской функциональной диагностики.'
+        'The project sits between engineering and a professional upskilling track in medical signal processing: I designed the architecture and built a platform for intelligent analysis and preprocessing of brain bioelectrical activity, adapting Neural Systems Lab (University of Washington) research to Russian clinical protocols and functional diagnostics standards.',
+        'Проект выполнен на стыке практической разработки и программы повышения квалификации в сфере обработки медицинских сигналов и программной инженерии: мне удалось спроектировать архитектуру и реализовать платформу интеллектуального анализа и препроцессинга биоэлектрической активности мозга, адаптировав исследовательские наработки Лаборатории нейронных систем Вашингтонского университета (Neural Systems Lab, University of Washington) под клинические протоколы и технологические стандарты российской функциональной диагностики.'
       ),
     ],
     gallery: [work4, work6],
