@@ -5,23 +5,23 @@ import { projects, pick } from '@/data/content'
 import { useI18n } from '@/i18n'
 
 const FILTERS = [
-  { key: 'product', label: 'Реализованные продукты' },
-  { key: 'architecture', label: 'Архитектура и проектирование' },
+  { key: 'uas', label: 'БАС' },
+  { key: 'medtech', label: 'MedTech' },
 ] as const
 
 type FilterKey = (typeof FILTERS)[number]['key']
 
 export default function Works() {
   const { lang } = useI18n()
-  const [filter, setFilter] = useState<FilterKey>('product')
-  const visible = projects.filter((p) => p.kind === filter)
+  const [filter, setFilter] = useState<FilterKey>('uas')
+  const visible = projects.filter((p) => p.track === filter || p.track === 'cross')
 
   return (
     <section id="works" className="px-6 py-24 md:px-10 md:py-40">
       <p className="mb-4 font-mono2 text-[11px] uppercase tracking-[0.35em] text-[#ff4d00]">Доказательства в реальных проектах</p>
       <h2 className="mb-8 font-display text-5xl font-extrabold tracking-tighter md:mb-10 md:text-7xl">Кейсы</h2>
 
-      <div className="mb-10 flex flex-wrap items-baseline gap-x-3 gap-y-2 font-mono2 text-[11px] uppercase tracking-[0.2em] md:mb-12 md:text-xs" role="tablist" aria-label="Тип кейсов">
+      <div className="mb-10 flex flex-wrap items-baseline gap-x-3 gap-y-2 font-mono2 text-[11px] uppercase tracking-[0.2em] md:mb-12 md:text-xs" role="tablist" aria-label="Направление">
         {FILTERS.map((f, i) => (
           <span key={f.key} className="flex items-baseline gap-3">
             {i > 0 && <span aria-hidden className="text-[#ece9e4]/30">/</span>}
@@ -65,7 +65,7 @@ export default function Works() {
                     {pick(p.title, lang)}
                   </h3>
                   <p className="mt-2 font-mono2 text-[10px] uppercase tracking-[0.2em] text-[#ece9e4]/45 md:text-[11px]">
-                    {pick(p.category, lang)}
+                    {p.track === 'cross' ? 'Межотраслевой · ' : ''}{p.kind === 'architecture' ? 'Архитектурный проект' : 'Реализованный продукт'} · {pick(p.category, lang)}
                   </p>
                 </div>
                 <span className="col-start-2 font-mono2 text-[10px] uppercase tracking-[0.25em] text-[#ece9e4]/50 transition-colors duration-500 group-hover:text-[#ff4d00] md:col-start-auto md:text-right md:text-[11px]">
