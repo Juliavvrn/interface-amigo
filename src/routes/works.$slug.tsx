@@ -8,7 +8,6 @@ const SEO_TITLES: Record<string, string> = {
   "engineering-platform-architecture": "Платформа управления испытаниями",
   "multi-station-monitoring-architecture": "Мониторинг сети станций наблюдения",
   "secure-llm-gateway": "Защищённый LLM-шлюз (On-Premise)",
-  "audit-it": "ИИ-проверка документации по регламентам",
   "mindcare": "Скрининг ментального здоровья",
   "neurosignal": "Аналитика медицинских сигналов",
 };
