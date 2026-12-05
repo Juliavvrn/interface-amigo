@@ -18,7 +18,6 @@ export default function Works() {
 
   return (
     <section id="works" className="px-6 py-24 md:px-10 md:py-40">
-      <p className="mb-4 font-mono2 text-[11px] uppercase tracking-[0.35em] text-[#ff4d00]">Доказательства в реальных проектах</p>
       <h2 className="mb-8 font-display text-5xl font-extrabold tracking-tighter md:mb-10 md:text-7xl">Кейсы</h2>
 
       <div className="mb-10 flex flex-wrap items-baseline gap-x-3 gap-y-2 font-mono2 text-[11px] uppercase tracking-[0.2em] md:mb-12 md:text-xs" role="tablist" aria-label="Направление">
