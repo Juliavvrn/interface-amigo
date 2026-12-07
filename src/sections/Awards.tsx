@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { Download } from 'lucide-react'
 import { useI18n } from '@/i18n'
+import bookCover from '@/assets/book_cover.png.asset.json'
 import bookPdf from '@/assets/veresova-dialogovyy-ii-v-zdravookhranenii.pdf.asset.json'
 
 const papers = [
@@ -78,14 +79,22 @@ export default function Awards() {
       </div>
 
       <div className="mt-20 border-t border-[#ece9e4]/15 pt-12 md:mt-28 md:pt-16">
+        <p className="mb-6 font-mono2 text-[11px] uppercase tracking-[0.35em] text-[#ff4d00]">
+          MedTech · книга
+        </p>
         <div className="grid gap-8 md:grid-cols-[1fr_1.5fr] md:gap-20">
-          <div>
-            <p className="mb-6 font-mono2 text-[11px] uppercase tracking-[0.35em] text-[#ff4d00]">
-              MedTech · книга
-            </p>
+          <div className="flex flex-col">
             <h2 className="font-display text-2xl font-bold leading-[1.1] tracking-tight md:text-4xl">
               Я написала кое-что!
             </h2>
+            <div className="relative mt-6 h-72 md:h-auto md:min-h-0 md:flex-1">
+              <img
+                src={bookCover.url}
+                alt="Обложка книги «Диалоговый искусственный интеллект в здравоохранении»"
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-contain object-left"
+              />
+            </div>
           </div>
 
           <div>
