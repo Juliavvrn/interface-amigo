@@ -89,15 +89,48 @@ export default function Footer() {
               desc: 'Работа внутри вашей команды на длительный срок: продуктовые и технические решения, ТЗ для смежных инженеров, бэклог, приёмка.',
             },
             {
-              title: 'Разовая консультация\nили экспертное сопровождение',
-              desc: 'Экспертная сессия по вашей задаче либо регулярные встречи: аудит архитектуры и продуктовой логики, оценка рисков внедрения ИИ, рецензия ТЗ.',
+              title: 'Консалтинг\nи инженерные услуги',
+              desc: 'Работаю с применением искусственного интеллекта в медицине и разрабатываю программное обеспечение для гражданских беспилотных систем. Каждый проект предварительно оценивается по техническим требованиям, доступной документации, оборудованию и условиям тестирования.',
+              tracks: services,
             },
           ].map((item) => (
             <div key={item.title} className="grid gap-2 py-6 md:grid-cols-[minmax(0,320px)_1fr] md:gap-10">
               <p className="font-mono2 text-xs uppercase tracking-[0.2em] text-[#ece9e4] transition-colors duration-300 md:pt-1 whitespace-pre-line">
                 {item.title}
               </p>
-              <p className="text-sm leading-relaxed text-[#ece9e4]/55">{item.desc}</p>
+              <div>
+                <p className="text-sm leading-relaxed text-[#ece9e4]/55">{item.desc}</p>
+                {'tracks' in item && item.tracks && (
+                  <>
+                    <div className="mt-6 grid gap-6 md:grid-cols-2">
+                      {item.tracks.map((tr) => (
+                        <div key={tr.label} className="border border-[#ece9e4]/10 p-5">
+                          <p className="font-mono2 text-[11px] uppercase tracking-[0.25em] text-[#ff4d00]">{tr.label}</p>
+                          <h3 className="mt-2 font-display text-base font-semibold text-[#ece9e4]">{tr.title}</h3>
+                          <p className="mt-2 text-sm leading-relaxed text-[#ece9e4]/55">{tr.intro}</p>
+                          <p className="mt-4 font-mono2 text-[10px] uppercase tracking-[0.2em] text-[#ece9e4]/40">{tr.listTitle}</p>
+                          <ul className="mt-2 space-y-1.5 text-sm text-[#ece9e4]/70">
+                            {tr.items.map((x) => (
+                              <li key={x} className="flex gap-3"><span className="text-[#ff4d00]">→</span>{x}</li>
+                            ))}
+                          </ul>
+                          <p className="mt-4 text-sm leading-relaxed text-[#ece9e4]/70"><span className="text-[#ece9e4]">Формат.</span> {tr.format}</p>
+                          <p className="mt-2 text-sm leading-relaxed text-[#ece9e4]/70"><span className="text-[#ece9e4]">Результат.</span> {tr.result}</p>
+                        </div>
+                      ))}
+                    </div>
+                    <a
+                      href="https://t.me/julianvrn"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-hover
+                      className="mt-6 inline-flex bg-[#ece9e4] px-6 py-4 text-sm font-semibold text-[#0a0a0a] transition-colors duration-300 hover:bg-[#ff4d00] hover:text-[#ece9e4]"
+                    >
+                      Обсудить задачу
+                    </a>
+                  </>
+                )}
+              </div>
             </div>
           ))}
         </div>
@@ -120,3 +153,37 @@ export default function Footer() {
     </footer>
   )
 }
+
+const services = [
+  {
+    label: 'MedTech',
+    title: 'ИИ и медицинские данные',
+    intro: 'Консультации для медицинских организаций, разработчиков медицинского ПО и технологических команд.',
+    listTitle: 'С чем можно обратиться',
+    items: [
+      'Интеграция ИИ в медицинские процессы и информационные системы',
+      'Проектирование архитектуры ИИ-решений для здравоохранения',
+      'Подготовка и обработка медицинских данных для работы с ИИ',
+      'Обезличивание, конфиденциальность и безопасность медицинских данных',
+      'Выбор моделей, инструментов и вариантов развёртывания',
+      'Оценка ограничений ИИ, рисков ошибок и сценариев врачебного контроля',
+    ],
+    format: 'Экспертная консультация и технический разбор задачи.',
+    result: 'Технические рекомендации, архитектурная схема, оценка решения или план внедрения.',
+  },
+  {
+    label: 'БАС',
+    title: 'Разработка ПО и работа с прошивками',
+    intro: 'Инженерная работа с программной частью гражданских беспилотных авиационных систем.',
+    listTitle: 'Направления работы',
+    items: [
+      'Разработка и доработка программного обеспечения для гражданских БАС',
+      'Адаптация программных компонентов и прошивок поддерживаемых платформ',
+      'Проверка программно-аппаратной совместимости',
+      'Работа с существующими экосистемами автопилотов и наземного ПО',
+      'Подготовка технической документации и результатов тестирования',
+    ],
+    format: 'Инженерная разработка и работа над конкретным программным результатом.',
+    result: 'Программный компонент, адаптированное решение, сборка или техническая документация в зависимости от задачи и согласованного объёма работ.',
+  },
+]
